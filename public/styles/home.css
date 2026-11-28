@@ -1,0 +1,61 @@
+/* Зөвхөн нүүр хуудасны загвар (үндсэн загвар нь brand.css-д) */
+
+/* --- Уриа бүхий дээд хэсэг --- */
+.hero { padding: 40px 0 0; }
+.hero-box {
+  background: var(--sky-blue);
+  border-radius: 24px;
+  padding: clamp(40px, 7vw, 88px) clamp(24px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero h1 { color: var(--ink); margin-bottom: .35em; }
+.hero h1 span { display: block; font-size: .45em; letter-spacing: .02em; margin-top: .35em; }
+.hero .lead { font-size: 1.15rem; max-width: 36ch; color: var(--ink); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.hero .pills .pill { background: var(--cloud-blue); }
+
+.hero-aside {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 36px 28px;
+  text-align: center;
+}
+.hero-aside img { height: 88px; width: auto; margin: 0 auto 20px; }
+.hero-aside p { font-weight: 800; font-size: 1.5rem; line-height: 1.2; margin: 0; letter-spacing: .02em; }
+.hero-aside p span { color: var(--sky-blue); display: block; }
+
+/* --- Аяллын хэсэг --- */
+.trips { padding-top: 88px; }
+.trips-head { max-width: 640px; margin-bottom: 32px; }
+.trips-head p { color: var(--ink-muted); }
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.trip-card { display: flex; flex-direction: column; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.trip-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(15, 42, 77, .12); }
+.trip-card .band { height: 8px; background: linear-gradient(90deg, var(--sky-blue), var(--deep-cobalt)); }
+.trip-card .body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.trip-card .pill { align-self: flex-start; }
+.trip-card .desc { color: var(--ink-muted); margin: 0; flex: 1; }
+.trip-card .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.trip-card .price small { display: block; color: var(--ink-muted); font-size: .8rem; }
+.trip-card .price strong { font-size: 1.35rem; color: var(--deep-cobalt); }
+.trip-card .btn { padding: .6rem 1.1rem; }
+
+.status { padding: 32px; text-align: center; color: var(--ink-muted); background: var(--cloud-blue); border-radius: var(--radius-md); }
+
+@media (max-width: 860px) {
+  .hero-box { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,141 @@
+/* =====================================================
+   ТЭНГЭР ТРАЙВЭЛ: БҮХ ХУУДСАНД ХЭРЭГЛЭХ ҮНДСЭН ЗАГВАР
+   Эх сурвалж: Visual Brand Book V1.0
+   Шинэ хуудас бүрт энэ файлыг <link>-ээр холбоно.
+   ===================================================== */
+
+:root {
+  /* --- Брэндийн батлагдсан 4 өнгө --- */
+  --sky-blue:    #8ECDF0; /* Primary */
+  --cloud-blue:  #DCEFFA; /* Secondary */
+  --deep-cobalt: #1246B5; /* Accent */
+  --soft-white:  #F7FAFC; /* Neutral */
+
+  /* --- Текст, хар хувилбар (брэндийн номын бараан өнгө) --- */
+  --ink:       #0F2A4D;
+  --ink-muted: #5B6B80;
+  --white:     #FFFFFF;
+  --line:      #DCE6EF;
+
+  /* --- Фонт: Sans Serif (яг фонт: [НӨХӨХ]) --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  /* --- Хэмжээ, булан, сүүдэр --- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(15, 42, 77, .06), 0 8px 24px rgba(15, 42, 77, .06);
+  --container: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--soft-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+/* --- Холбоос --- */
+a { color: var(--deep-cobalt); }
+a:not(.btn):hover { color: var(--ink); }
+
+/* --- Гарчиг --- */
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; font-weight: 800; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; }
+
+/* Жижиг шошго: "01 / FOUNDATION" маягийн */
+.eyebrow {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--deep-cobalt);
+  margin-bottom: .75rem;
+}
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+/* --- Лого (харьцааг өөрчлөхгүй: зөвхөн өндрөөр нь тохируулна) --- */
+.logo { display: inline-block; padding: 4px; }   /* тойрон хоосон зай */
+.logo img { height: 56px; width: auto; }
+
+/* --- Товч --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .8rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 2px; }
+
+.btn-primary { background: var(--deep-cobalt); color: var(--white); }
+.btn-primary:hover { background: var(--ink); }
+
+.btn-secondary { background: var(--white); color: var(--deep-cobalt); border-color: var(--deep-cobalt); }
+.btn-secondary:hover { background: var(--cloud-blue); }
+
+/* --- Шошго (pill): "НАЙРСАГ" маягийн --- */
+.pill {
+  display: inline-block;
+  padding: .3rem .9rem;
+  border-radius: var(--radius-pill);
+  background: var(--cloud-blue);
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* --- Карт --- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* --- Толгой хэсэг (бүх хуудсанд нэг) --- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(247, 250, 252, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .container { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.site-header nav { display: flex; align-items: center; gap: 1.5rem; }
+.site-header nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; }
+.site-header nav a:not(.btn):hover { color: var(--deep-cobalt); }
+
+/* --- Хөл хэсэг (бүх хуудсанд нэг) --- */
+.site-footer { background: var(--ink); color: var(--cloud-blue); padding: 48px 0 32px; margin-top: 96px; }
+.site-footer .container { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; }
+.site-footer .logo img { height: 64px; }
+.site-footer small { display: block; width: 100%; padding-top: 24px; border-top: 1px solid rgba(220, 239, 250, .2); color: var(--sky-blue); letter-spacing: .08em; font-weight: 700; font-size: .75rem; }
+
+@media (max-width: 640px) {
+  .site-header nav a:not(.btn) { display: none; }
+  .logo img { height: 44px; }
+}

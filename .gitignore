@@ -1,0 +1,10 @@
+# Нууц файлуудыг интернет (GitHub гэх мэт) рүү хуулахгүй
+.env
+.env.*
+!.env.example
+
+# Бусад хэрэггүй файлууд
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

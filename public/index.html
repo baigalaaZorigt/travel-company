@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тэнгэр Трайвэл: Аяллаа итгэлтэй эхлүүлээрэй</title>
+  <meta name="description" content="Аялах дуртай хүн бүхэнд зориулсан аяллын байгууллага.">
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="/styles/brand.css">
+  <link rel="stylesheet" href="/styles/home.css">
+  <link rel="stylesheet" href="/styles/chat.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" aria-label="Tenger Travel нүүр хуудас">
+        <img src="/assets/logo.png" alt="Tenger Travel">
+      </a>
+      <nav>
+        <a href="#trips">Аяллууд</a>
+        <a href="#contact">Холбоо барих</a>
+        <a class="btn btn-primary" href="#trips">Аялал сонгох</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Уриа -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <span class="eyebrow">Tenger Travel</span>
+            <h1>Аяллаа итгэлтэй <span>эхлүүлээрэй.</span></h1>
+            <p class="lead">Аялах дуртай хүн бүхэнд зориулсан аяллын байгууллага. Аяллаа төлөвлөхөд тань бид тусалъя.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#trips">Аяллуудыг үзэх</a>
+              <a class="btn btn-secondary" href="#contact">Бидэнтэй холбогдох</a>
+            </div>
+            <div class="pills">
+              <span class="pill">НАЙРСАГ</span>
+              <span class="pill">ИТГЭЛ ДААХУЙЦ</span>
+              <span class="pill">ТАЙВАН</span>
+            </div>
+          </div>
+          <div class="hero-aside" aria-hidden="true">
+            <img src="/assets/logo-white.png" alt="">
+            <p>YOUR JOURNEY <span>STARTS HERE.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Аяллууд (Supabase-ээс) -->
+    <section class="trips" id="trips">
+      <div class="container">
+        <div class="trips-head">
+          <span class="eyebrow">01 / Аяллууд</span>
+          <h2>Таны дараагийн аялал</h2>
+          <p>Бидний бэлтгэсэн аяллуудаас сонгоорой. Асуулт байвал бид туслахад бэлэн.</p>
+        </div>
+        <div class="trip-grid" id="trip-grid">
+          {{TRIPS}}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <a class="logo" href="/"><img src="/assets/logo-white.png" alt="Tenger Travel"></a>
+      <div>
+        <strong>Холбоо барих</strong>
+        <p>Утас: [НӨХӨХ]<br>Имэйл: [НӨХӨХ]<br>Хаяг: [НӨХӨХ]</p>
+      </div>
+      <small>FRIENDLY · TRUSTWORTHY · CALM — TENGER TRAVEL</small>
+    </div>
+  </footer>
+
+  <!-- «AI туслах» чат: баруун доод буланд -->
+  <details class="ai-chat">
+    <summary>
+      <span class="when-closed">💬 AI туслах</span>
+      <span class="when-open">✕ Хаах</span>
+    </summary>
+    <div class="card ai-chat-panel">
+      <div class="ai-chat-head">
+        <strong>AI туслах</strong>
+        <small>Аяллаа төлөвлөхөд тань бид тусалъя.</small>
+      </div>
+      <iframe src="/chat" title="AI туслах чат" loading="lazy"></iframe>
+    </div>
+  </details>
+
+</body>
+</html>

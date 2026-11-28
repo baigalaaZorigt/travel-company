@@ -1,0 +1,61 @@
+/* «AI туслах» чатын загвар */
+
+/* ---------- Нүүр хуудсан дээрх товч ба цонх ---------- */
+.ai-chat { position: fixed; right: 24px; bottom: 24px; z-index: 50; }
+
+.ai-chat summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--deep-cobalt);
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(18, 70, 181, .35);
+  float: right;
+}
+.ai-chat summary::-webkit-details-marker { display: none; }
+.ai-chat summary:hover { background: var(--ink); }
+.ai-chat summary:focus-visible { outline: 3px solid var(--sky-blue); outline-offset: 2px; }
+.ai-chat .when-open { display: none; }
+.ai-chat[open] .when-open { display: inline; }
+.ai-chat[open] .when-closed { display: none; }
+
+.ai-chat-panel {
+  position: absolute; right: 0; bottom: 64px;
+  width: min(380px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - 120px));
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.ai-chat-head { background: var(--sky-blue); padding: 14px 18px; }
+.ai-chat-head strong { display: block; }
+.ai-chat-head small { color: var(--ink); }
+.ai-chat-panel iframe { flex: 1; width: 100%; border: 0; background: var(--soft-white); }
+
+/* ---------- Цонх доторх чатын хуудас ---------- */
+.chat-page { height: 100vh; display: flex; flex-direction: column; background: var(--soft-white); font-size: 15px; }
+
+.messages {
+  flex: 1; overflow-y: auto;
+  display: flex; flex-direction: column-reverse; /* шинэ мессеж доор */
+  gap: 10px; padding: 16px;
+}
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; }
+.msg p { margin: 0; white-space: pre-wrap; }
+.msg-bot  { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg-user { align-self: flex-end; background: var(--deep-cobalt); color: var(--white); border-bottom-right-radius: 4px; }
+
+.sources { margin-top: 8px; font-size: .78rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.sources .pill { font-size: .75rem; padding: .15rem .6rem; }
+
+.chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--white); }
+.chat-form input[type=text] {
+  flex: 1; min-width: 0;
+  font: inherit; padding: .65rem .9rem;
+  border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--soft-white); color: var(--ink);
+}
+.chat-form input[type=text]:focus { outline: 2px solid var(--sky-blue); border-color: var(--sky-blue); }
+.chat-form .btn { padding: .6rem 1.1rem; }
