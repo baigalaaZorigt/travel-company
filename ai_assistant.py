@@ -6,6 +6,8 @@
 import json
 import urllib.request
 
+from config import open_https
+
 MODEL = "gpt-5-nano"          # OpenAI-ийн хамгийн хямд текст загвар
 MAX_QUESTION = 500            # Асуултын дээд урт (тэмдэгт)
 MAX_HISTORY = 6               # OpenAI руу илгээх өмнөх мессежийн тоо
@@ -107,7 +109,7 @@ def ask(question, history, trips, api_key):
         data=body,
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with open_https(request, timeout=30) as response:
         data = json.load(response)
 
     reply = json.loads(data["choices"][0]["message"]["content"])

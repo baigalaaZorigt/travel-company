@@ -291,6 +291,8 @@ def handle(handler, method):
             SESSIONS[token] = {"user": username, "csrf": secrets.token_urlsafe(24),
                                "expires": time.time() + SESSION_SECONDS}
             cookie = f"{COOKIE}={token}; HttpOnly; SameSite=Strict; Path=/admin; Max-Age={SESSION_SECONDS}"
+            if handler.headers.get("X-Forwarded-Proto") == "https":
+                cookie += "; Secure"  # HTTPS сервер дээр cookie зөвхөн шифрлэгдсэн холболтоор явна
             return redirect(handler, "/admin", cookie)
         record_fail(ip)
         return page_login(handler, "Нэвтрэх нэр эсвэл нууц үг буруу байна.")
